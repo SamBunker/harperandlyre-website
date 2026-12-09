@@ -1,5 +1,5 @@
-# Deploys www.harperandlyre.com (Cloudflare Workers static assets) on every
-# push to main, then tells Mailroom (relay.sambunker.com) how it went:
+# Deploys www.harperandlyre.com (Cloudflare Workers static assets) and the
+# harper-steam-news Worker on every push to main, then tells Mailroom (relay.sambunker.com) how it went:
 # success → #🐾harperandlyre-website, failure → #⚠️site-alerts with an @Admin ping.
 #
 # Repo secrets (Settings → Secrets and variables → Actions):
@@ -39,6 +39,9 @@ jobs:
         run: |
           summary="${GITHUB_SHA::7} $(printf '%s' "${COMMIT_MESSAGE:-manual run}" | head -n1 | cut -c1-90)"
           npx --yes wrangler@4 deploy --message "$summary"
+          # The Steam news feed (workers/steam-news). Its Mailroom binding needs
+          # discord-relay deployed, which it is.
+          npx --yes wrangler@4 deploy -c workers/steam-news/wrangler.jsonc --message "$summary"
 
       - name: Tell Mailroom
         if: always() && steps.deploy.outcome != 'skipped'

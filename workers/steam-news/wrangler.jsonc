@@ -1,0 +1,19 @@
+{
+	// harper-steam-news: the Steam news feed for www.harperandlyre.com
+	// (public/js/index.js → fetchSteamNews). Was edited in the dashboard; now
+	// lives here and deploys with the site (.github/workflows/deploy.yml).
+	"name": "harper-steam-news",
+	"main": "src/index.js",
+	"compatibility_date": "2026-12-09",
+	"workers_dev": true,
+	"preview_urls": false,
+	// Mailroom (discord-relay) over a service binding: failures go to the
+	// harperandlyre-website mailbox, i.e. #site-alerts with an @Admin ping.
+	"services": [
+		{ "binding": "MAILROOM", "service": "discord-relay", "entrypoint": "Mailroom" }
+	],
+	"observability": {
+		"enabled": true,
+		"traces": { "enabled": true }
+	}
+}

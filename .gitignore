@@ -2,3 +2,5 @@ node_modules/
 
 # Environment variables (contains secrets)
 .env
+# Wrangler local state and caches
+.wrangler/
