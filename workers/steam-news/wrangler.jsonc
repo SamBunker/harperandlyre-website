@@ -1,7 +1,9 @@
 {
 	// harper-steam-news: the Steam news feed for www.harperandlyre.com
 	// (public/js/index.js → fetchSteamNews). Was edited in the dashboard; now
-	// lives here and deploys with the site (.github/workflows/deploy.yml).
+	// lives here. Cloudflare Workers Builds deploys it when a push to main
+	// changes workers/steam-news/* (root directory /workers/steam-news), and
+	// Mailroom posts the result to #🐾harperandlyre-website.
 	"name": "harper-steam-news",
 	"main": "src/index.js",
 	"compatibility_date": "2026-12-09",
