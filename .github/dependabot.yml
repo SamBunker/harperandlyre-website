@@ -1,0 +1,16 @@
+# Weekly dependency PRs against main, the branch Cloudflare deploys.
+# Dependabot reads this file from the repo's default branch, so the default
+# branch must be main (GitHub → Settings → General → Default branch).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: main
+    schedule:
+      interval: weekly
+      day: monday
+    # One PR for all minor/patch bumps; majors still get their own PR.
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    open-pull-requests-limit: 5
