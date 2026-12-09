@@ -14,3 +14,10 @@ updates:
       minor-and-patch:
         update-types: [minor, patch]
     open-pull-requests-limit: 5
+  # The workflow's own actions (checkout, setup-node), so runtime deprecations
+  # turn into a PR instead of a warning nobody reads.
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: main
+    schedule:
+      interval: monthly
