@@ -64,9 +64,11 @@ jobs:
               '{type:"deploy", level:"error", title:"Deploy failed: www.harperandlyre.com", message:("Commit: " + $m), url:$url,
                 fields:{Commit:$sha, By:$by, Log:"Open the title link for the run"}}')
           fi
-          # A relay hiccup should never fail the deploy itself.
+          # A relay hiccup should never fail the deploy itself. This is the relay's
+          # workers.dev address: relay.sambunker.com sits behind Bot Fight Mode,
+          # which challenges GitHub's runners.
           code=$(curl -sS --max-time 15 -o /tmp/mailroom.json -w '%{http_code}' -X POST \
-            https://relay.sambunker.com/v1/mail/harperandlyre-website \
+            https://discord-relay.samuelbunker.workers.dev/v1/mail/harperandlyre-website \
             -H "Authorization: Bearer $MAILROOM_TOKEN" -H "Content-Type: application/json" \
             -d "$body") || code=000
           if [ "$code" = 202 ]; then echo "Mailroom: $(cat /tmp/mailroom.json)"
