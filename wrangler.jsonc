@@ -1,6 +1,11 @@
 {
   "name": "harperandlyre-website",
   "compatibility_date": "2026-06-14",
+  // Only the site's own domain serves it. The spare harperandlyre-website.<sub>.workers.dev
+  // address skipped the zone's security rules; preview links stay on for the
+  // approval cards Mailroom posts.
+  "workers_dev": false,
+  "preview_urls": true,
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
